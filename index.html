@@ -71,6 +71,18 @@
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
+    #paginaHarta {
+      width: min(1100px, calc(100vw - 32px));
+      max-height: 100vh;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    #paginaHarta h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.5vw, 36px);
+    }
+
     .optiuni {
       display: flex;
       gap: 18px;
@@ -108,6 +120,20 @@
       margin-top: 24px;
     }
 
+    .harta-imagine {
+      display: block;
+      width: auto;
+      height: calc(100vh - 130px);
+      max-width: 100%;
+      max-height: none;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    #paginaHarta p {
+      margin: 8px 0 0;
+    }
+
     #continutFlota {
       display: none;
       margin: 20px;
@@ -135,6 +161,10 @@
       background: #f2f2f2;
       cursor: pointer;
       font-size: 15px;
+    }
+
+    #paginaHarta .inapoi {
+      margin-bottom: 0;
     }
 
     .tabel {
@@ -219,13 +249,11 @@
 
   <div id="paginaHarta">
     <h1>Harta liniilor</h1>
-    <p>Alege o linie</p>
 
-    <div class="optiuni">
-      <button class="optiune linie">2B</button>
-      <button class="optiune linie">3-3B</button>
-      <button class="optiune linie">19</button>
-    </div>
+    <img
+      class="harta-imagine"
+      src="harta-linii.png"
+      alt="Hartă cu traseele liniilor 19, 3, 3B și 2B">
 
     <p>
       <button class="inapoi" onclick="inapoiLaMeniuDinHarta()">
@@ -253,7 +281,7 @@
         </thead>
 
         <tbody>
-          <tr><td>Solaris Urbino 3</td><td>001</td><td>AG 12 RDE</td><td>26.04.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
+<tr><td>Solaris Urbino 3</td><td>001</td><td>AG 12 RDE</td><td>26.04.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 3</td><td>002</td><td>AG 12 RDD</td><td>23.04.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 3</td><td>003</td><td>AG 12 RDC</td><td>17.05.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 3</td><td>016</td><td>AG 12 RDO</td><td>09.05.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
@@ -303,7 +331,6 @@
         <tr><td>Mercedes Conecto Hybrid</td><td>215</td><td>AG 46 MUN</td><td>29.01.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Valeo REVO</td></tr>
         <tr><td>Mercedes Conecto Hybrid</td><td>216</td><td>AG 39 MUN</td><td>30.01.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Valeo REVO</td></tr>
         <tr><td>Mercedes Conecto Hybrid</td><td>220</td><td>AG 31MUN</td><td>28.01.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Valeo REVO</td></tr>
-        </tbody>
       </table>
     </div>
   </div>
@@ -358,11 +385,6 @@
       document.getElementById("continutFlota").style.display = "none";
       document.getElementById("meniu").style.display = "block";
       document.body.classList.remove("flota-deschisa");
-    }
-
-    function arataInCurand(nume) {
-      document.getElementById("mesajMeniu").textContent =
-        nume + " — în curând.";
     }
 
     function verificaITP() {
