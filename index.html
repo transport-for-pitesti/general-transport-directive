@@ -53,7 +53,9 @@
       color: #c62828;
     }
 
-    #meniu {
+    #meniu,
+    #paginaPrograme,
+    #paginaHarta {
       display: none;
       position: fixed;
       top: 50%;
@@ -92,8 +94,18 @@
       background: #cfe3f7;
     }
 
+    .linie {
+      width: 100px;
+      height: 60px;
+    }
+
     #mesajMeniu {
       margin-top: 20px;
+    }
+
+    #butoaneLinii {
+      display: none;
+      margin-top: 24px;
     }
 
     #continutFlota {
@@ -173,12 +185,47 @@
     <h1>General Transport Directive</h1>
 
     <div class="optiuni">
-      <button class="optiune" onclick="arataInCurand('Programe')">Programe</button>
-      <button class="optiune" onclick="arataInCurand('Harta linii')">Harta linii</button>
+      <button class="optiune" onclick="deschidePrograme()">Programe</button>
+      <button class="optiune" onclick="deschideHarta()">Harta linii</button>
       <button class="optiune" onclick="deschideFlota()">Flota</button>
     </div>
 
     <p id="mesajMeniu"></p>
+  </div>
+
+  <div id="paginaPrograme">
+    <h1>Programe</h1>
+
+    <div class="optiuni">
+      <button class="optiune" onclick="arataLinii('Luni-Vineri')">Luni-Vineri</button>
+      <button class="optiune" onclick="arataLinii('Sâmbătă-Duminică')">Sâmbătă-Duminică</button>
+    </div>
+
+    <div id="butoaneLinii">
+      <h2 id="titluLinii"></h2>
+      <div class="optiuni">
+        <button class="optiune linie">2B</button>
+        <button class="optiune linie">3</button>
+        <button class="optiune linie">3B</button>
+        <button class="optiune linie">19</button>
+      </div>
+    </div>
+
+    <p><button class="inapoi" onclick="inapoiLaMeniuDinPrograme()">← Înapoi la meniu</button></p>
+  </div>
+
+  <div id="paginaHarta">
+    <h1>Harta liniilor</h1>
+    <p>Alege o linie</p>
+
+    <div class="optiuni">
+      <button class="optiune linie">2B</button>
+      <button class="optiune linie">3</button>
+      <button class="optiune linie">3B</button>
+      <button class="optiune linie">19</button>
+    </div>
+
+    <p><button class="inapoi" onclick="inapoiLaMeniuDinHarta()">← Înapoi la meniu</button></p>
   </div>
 
   <div id="continutFlota">
@@ -224,6 +271,7 @@
         <tr><td>Solaris Urbino 4</td><td>121</td><td>AG 18 MPL</td><td>25.05.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 4</td><td>123</td><td>AG 18 MPT</td><td>12.02.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 4</td><td>125</td><td>AG 18 MPJ</td><td>03.06.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
+        <tr><td>Solaris Urbino 4</td><td>126</td><td>AG 18 PPC</td><td>24.05.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 4</td><td>127</td><td>AG 18 MPI</td><td>03.06.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 4</td><td>131</td><td>AG 18 MPV</td><td>19.02.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 4</td><td>140</td><td>AG 18 PMJ</td><td>20.02.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
@@ -234,6 +282,7 @@
         <tr><td>Solaris Urbino 4</td><td>147</td><td>AG 18 PMF</td><td>27.02.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 4</td><td>150</td><td>AG 18 PPS</td><td>26.02.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 4</td><td>153</td><td>AG 18 PPR</td><td>02.03.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
+        <tr><td>Solaris Urbino 4</td><td>154</td><td>AG 18 PPO</td><td>18.02.2027</td><td>2B, 3B, 3, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
 
         <tr><td>Mercedes Conecto Hybrid</td><td>201</td><td>AG 92 MUN</td><td>28.01.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Valeo REVO</td></tr>
         <tr><td>Mercedes Conecto Hybrid</td><td>202</td><td>AG 86 MUN</td><td>30.01.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Valeo REVO</td></tr>
@@ -256,9 +305,7 @@
     document.getElementById("ecranParola").addEventListener("submit", function(event) {
       event.preventDefault();
 
-      const parolaIntroduse = document.getElementById("parola").value;
-
-      if (parolaIntroduse === "00000") {
+      if (document.getElementById("parola").value === "00000") {
         document.getElementById("ecranParola").style.display = "none";
         document.getElementById("meniu").style.display = "block";
       } else {
@@ -266,6 +313,32 @@
           "Parolă greșită. Încearcă din nou.";
       }
     });
+
+    function deschidePrograme() {
+      document.getElementById("meniu").style.display = "none";
+      document.getElementById("paginaPrograme").style.display = "block";
+    }
+
+    function arataLinii(tip) {
+      document.getElementById("titluLinii").textContent = "Linii — " + tip;
+      document.getElementById("butoaneLinii").style.display = "block";
+    }
+
+    function inapoiLaMeniuDinPrograme() {
+      document.getElementById("paginaPrograme").style.display = "none";
+      document.getElementById("butoaneLinii").style.display = "none";
+      document.getElementById("meniu").style.display = "block";
+    }
+
+    function deschideHarta() {
+      document.getElementById("meniu").style.display = "none";
+      document.getElementById("paginaHarta").style.display = "block";
+    }
+
+    function inapoiLaMeniuDinHarta() {
+      document.getElementById("paginaHarta").style.display = "none";
+      document.getElementById("meniu").style.display = "block";
+    }
 
     function deschideFlota() {
       document.getElementById("meniu").style.display = "none";
@@ -293,7 +366,6 @@
         const [zi, luna, an] = linie.cells[3].textContent.trim().split(".");
         const dataITP = new Date(Number(an), Number(luna) - 1, Number(zi));
         dataITP.setHours(0, 0, 0, 0);
-
         linie.classList.toggle("itp-expirat", azi >= dataITP);
       });
     }
