@@ -245,6 +245,7 @@
       <button class="optiune" onclick="deschideHarta()">Harta linii</button>
       <button class="optiune" onclick="deschideFlota()">Flota</button>
       <button class="optiune" onclick="deschideTitulari()">Titulari masini</button>
+      <button class="optiune" onclick="deschideRepartizari()">Repartizari</button>
     </div>
 
     <p id="mesajMeniu"></p>
@@ -399,6 +400,10 @@
   </div>
 
   <script>
+    function arataRepartizari() {
+  document.getElementById("mesajMeniu").textContent =
+    "Repartizari — în curând.";
+}
     const titulari = {
       solaris3: {
         titlu: "Titulari — Solaris Urbino 3",
