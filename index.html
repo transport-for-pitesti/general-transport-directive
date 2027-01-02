@@ -55,7 +55,8 @@
 
     #meniu,
     #paginaPrograme,
-    #paginaHarta {
+    #paginaHarta,
+    #paginaTitulari {
       display: none;
       position: fixed;
       top: 50%;
@@ -71,6 +72,22 @@
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
 
+    #meniu {
+      width: min(1200px, calc(100vw - 32px));
+    }
+
+    #meniu .optiuni {
+      flex-wrap: nowrap;
+      gap: 18px;
+    }
+
+    #meniu .optiune {
+      flex: 1 1 0;
+      width: auto;
+      min-width: 0;
+      font-size: 20px;
+    }
+
     #paginaHarta {
       width: min(1100px, calc(100vw - 32px));
       max-height: 100vh;
@@ -81,6 +98,11 @@
     #paginaHarta h1 {
       margin: 0 0 8px;
       font-size: clamp(24px, 3.5vw, 36px);
+    }
+
+    #paginaTitulari {
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
     .optiuni {
@@ -199,6 +221,10 @@
       background: #c62828 !important;
       color: white !important;
     }
+
+    #tabelTitulari table {
+      min-width: 500px;
+    }
   </style>
 </head>
 
@@ -218,6 +244,7 @@
       <button class="optiune" onclick="deschidePrograme()">Programe</button>
       <button class="optiune" onclick="deschideHarta()">Harta linii</button>
       <button class="optiune" onclick="deschideFlota()">Flota</button>
+      <button class="optiune" onclick="deschideTitulari()">Titulari masini</button>
     </div>
 
     <p id="mesajMeniu"></p>
@@ -249,14 +276,50 @@
 
   <div id="paginaHarta">
     <h1>Harta liniilor</h1>
-
     <img
       class="harta-imagine"
       src="harta-linii.png"
       alt="Hartă cu traseele liniilor 19, 3, 3B și 2B">
-
     <p>
       <button class="inapoi" onclick="inapoiLaMeniuDinHarta()">
+        ← Înapoi la meniu
+      </button>
+    </p>
+  </div>
+
+  <div id="paginaTitulari">
+    <h1>Titulari masini</h1>
+
+    <div id="listaModeleTitulari" class="optiuni">
+      <button class="optiune" onclick="deschideTabelTitulari('solaris3')">Solaris Urbino 3</button>
+      <button class="optiune" onclick="deschideTabelTitulari('conecto')">Mercedes Conecto</button>
+      <button class="optiune" onclick="deschideTabelTitulari('solaris4')">Solaris Urbino 4</button>
+    </div>
+
+    <div id="tabelTitulari" style="display: none">
+      <h2 id="titluTitulari"></h2>
+
+      <div class="tabel">
+        <table>
+          <thead>
+            <tr>
+              <th>Nume șofer</th>
+              <th>Mașina titulară</th>
+            </tr>
+          </thead>
+          <tbody id="randuriTitulari"></tbody>
+        </table>
+      </div>
+
+      <p>
+        <button class="inapoi" onclick="inapoiLaModeleTitulari()">
+          ← Înapoi la modele
+        </button>
+      </p>
+    </div>
+
+    <p>
+      <button class="inapoi" onclick="inapoiLaMeniuDinTitulari()">
         ← Înapoi la meniu
       </button>
     </p>
@@ -279,9 +342,8 @@
             <th>Climatizare</th>
           </tr>
         </thead>
-
         <tbody>
-<tr><td>Solaris Urbino 3</td><td>001</td><td>AG 12 RDE</td><td>26.04.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
+          <tr><td>Solaris Urbino 3</td><td>001</td><td>AG 12 RDE</td><td>26.04.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 3</td><td>002</td><td>AG 12 RDD</td><td>23.04.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 3</td><td>003</td><td>AG 12 RDC</td><td>17.05.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
         <tr><td>Solaris Urbino 3</td><td>016</td><td>AG 12 RDO</td><td>09.05.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Konvekta UL500</td></tr>
@@ -331,11 +393,77 @@
         <tr><td>Mercedes Conecto Hybrid</td><td>215</td><td>AG 46 MUN</td><td>29.01.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Valeo REVO</td></tr>
         <tr><td>Mercedes Conecto Hybrid</td><td>216</td><td>AG 39 MUN</td><td>30.01.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Valeo REVO</td></tr>
         <tr><td>Mercedes Conecto Hybrid</td><td>220</td><td>AG 31MUN</td><td>28.01.2027</td><td>2B, 3B, 3, 19, 13, 13B, 7, 7B</td><td>—</td><td>Valeo REVO</td></tr>
+        </tbody>
       </table>
     </div>
   </div>
 
   <script>
+    const titulari = {
+      solaris3: {
+        titlu: "Titulari — Solaris Urbino 3",
+        randuri: [
+          ["adrod", "001"],
+          ["Florentin", "002"],
+          ["Masina libera", "033"],
+          ["Luca 2ok", "050"],
+          ["Nosiv", "023"],
+          ["Tiriac", "035"],
+          ["Just a User", "070"],
+          ["Radu", "003"],
+          ["Yanis4442STB", "024"],
+          ["SAPL", "016"],
+          ["Viva", "045"],
+          ["Maximillian", "051"],
+          ["Masina Libera", "067"],
+          ["TheVoidDeveloper", "069"],
+          ["Nelson Mondialu", "053"],
+          ["Metro Bucharest", "066"],
+          ["Masina libera", "029"]
+        ]
+      },
+
+      conecto: {
+        titlu: "Titulari — Mercedes Conecto",
+        randuri: [
+          ["Masina Libera", "201"],
+          ["dragu", "207"],
+          ["david11", "210"],
+          ["Masina libera", "211"],
+          ["Andrei.", "205"],
+          ["Nicolas", "209"],
+          ["Masina libera", "214"],
+          ["Masina libera", "216"],
+          ["Masina libera", "220"],
+          ["Mathaus", "204"],
+          ["Maple", "202"]
+        ]
+      },
+
+      solaris4: {
+        titlu: "Titulari — Solaris Urbino 4",
+        randuri: [
+          ["Masina libera", "117"],
+          ["★彡 𝑹𝑨𝑭𝑨𝑬𝑳 彡★", "131"],
+          ["ovs.romania", "121"],
+          ["Belu", "125"],
+          ["Luca", "127"],
+          ["BORDURA BAAAAA", "144"],
+          ["Margareta", "146"],
+          ["4.stefannn", "147"],
+          ["Masina libera", "150"],
+          ["Theo stins", "116"],
+          ["Gabriel", "145"],
+          ["David", "153"],
+          ["𝓜𝓪𝓻𝓬𝓸", "120"],
+          ["d4vid", "142"],
+          ["Masina libera", "123"],
+          ["𝓭𝓪𝓿𝓲𝓭", "126"],
+          ["Masina libera", "154"]
+        ]
+      }
+    };
+
     document.getElementById("ecranParola").addEventListener("submit", function(event) {
       event.preventDefault();
 
@@ -371,6 +499,46 @@
 
     function inapoiLaMeniuDinHarta() {
       document.getElementById("paginaHarta").style.display = "none";
+      document.getElementById("meniu").style.display = "block";
+    }
+
+    function deschideTitulari() {
+      document.getElementById("meniu").style.display = "none";
+      document.getElementById("paginaTitulari").style.display = "block";
+      document.getElementById("listaModeleTitulari").style.display = "flex";
+      document.getElementById("tabelTitulari").style.display = "none";
+    }
+
+    function deschideTabelTitulari(model) {
+      const selectie = titulari[model];
+      const corp = document.getElementById("randuriTitulari");
+
+      document.getElementById("titluTitulari").textContent = selectie.titlu;
+      corp.innerHTML = "";
+
+      selectie.randuri.forEach(function(rand) {
+        const linie = document.createElement("tr");
+
+        rand.forEach(function(valoare) {
+          const celula = document.createElement("td");
+          celula.textContent = valoare;
+          linie.appendChild(celula);
+        });
+
+        corp.appendChild(linie);
+      });
+
+      document.getElementById("listaModeleTitulari").style.display = "none";
+      document.getElementById("tabelTitulari").style.display = "block";
+    }
+
+    function inapoiLaModeleTitulari() {
+      document.getElementById("tabelTitulari").style.display = "none";
+      document.getElementById("listaModeleTitulari").style.display = "flex";
+    }
+
+    function inapoiLaMeniuDinTitulari() {
+      document.getElementById("paginaTitulari").style.display = "none";
       document.getElementById("meniu").style.display = "block";
     }
 
